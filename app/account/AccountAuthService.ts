@@ -38,14 +38,20 @@ export class AccountAuthService {
     if (!account.isActive) {
       return { success: false,message: "La cuenta se encuentra deshabilitada.", };
     }
-    const accountTypeMap: Record<string, AccountType> = {
-        organizer: AccountType.Organizer,
-        partner: AccountType.Partner,
-        webmaster: AccountType.Webmaster,
-    };
+    const accountType = account.accountType;
 
-    const accountType =
-    accountTypeMap[String(account.accountType)];
+    if (
+        accountType !== AccountType.Organizer &&
+        accountType !== AccountType.Partner &&
+        accountType !== AccountType.Webmaster
+    ) {
+        console.error("Tipo de cuenta desconocido:", accountType);
+
+        return {
+            success: false,
+            message: "Tipo de cuenta inválido.",
+        };
+    }
 
     if (accountType === undefined) {
     console.error("Tipo de cuenta desconocido:", account.accountType );
@@ -57,9 +63,9 @@ export class AccountAuthService {
     }
 
     await createSession({
-      type: SessionType.Account,
-      accountId: account.id,
-      accountType,
+        type: SessionType.AccountLogin,
+        accountId: Number(account.id),
+        accountType,
     });
 
     return { success: true, accountType, };

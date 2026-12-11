@@ -3,6 +3,7 @@ import type { PaymentSummaryEvent } from "@/lib/payment/types";
 import Image from "next/image";
 import { getPaymentProviderInfo, getIntegerPart, calculateTotal } from "@/lib/utils";
 import { PaymentProviderType } from "@/lib/constants";
+import { isLocalNetwork } from "@/lib/utils";
 
 type PaymentSummaryProps={
   event:PaymentSummaryEvent;
@@ -126,6 +127,7 @@ export default function PaymentSummary({
 
               <Image
                 src={provider.icon}
+                unoptimized={isLocalNetwork()}
                 alt={provider.caption}
                 width={32}
                 height={32}

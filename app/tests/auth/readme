@@ -1,0 +1,2 @@
+
+pnpm exec vitest run app/tests/auth/authorization.test.ts

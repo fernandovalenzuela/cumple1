@@ -13,12 +13,14 @@
   import { calculateTotal } from "@/lib/utils";
   import PaymentContact from "@/onboarding/payment/result/PaymentContact";
   import {contactEmail} from "@/lib/constants";
-
+  import { deleteOrganizerEvent } from "@/organizer/admin/events.actions";
+  import { State } from "@/lib/constants";
 
   interface OnboardingPaymentProps{
     event:PaymentSummaryEvent;
     currentStep:number;
     totalSteps:number;
+    adminSource: boolean;
     onBack:()=>Promise<void>;
   }
 
@@ -26,12 +28,15 @@
     event,
     currentStep,
     totalSteps,
+    adminSource,
     onBack,
   }:OnboardingPaymentProps){
 
     const [loading,setLoading]=useState(false);
     const [paymentResult, setPaymentResult] = useState<CreatePaymentResult | null>(null);
+    const [cancelError, setCancelError] = useState<string | null>(null);
     const router=useRouter();
+    const [showCancelModal, setShowCancelModal] = useState(false);
 
     async function handleBack(){
       if(loading)
@@ -86,6 +91,38 @@
       }
   }
 
+  function handleCancel() {
+    if (loading) return;
+    setShowCancelModal(true);
+  }
+
+  async function confirmCancel() {
+    if (loading) return;
+
+    try {
+      setLoading(true);
+      setCancelError(null);
+
+      const result = await deleteOrganizerEvent(Number(event.id));
+
+      if (result.state !== State.ok) {
+        setCancelError(result.message);
+        setShowCancelModal(false);
+        return;
+      }
+
+      router.push("/organizer/admin");
+      router.refresh();
+
+    } catch (error) {
+      console.error("Error al cancelar el evento:", error);
+      setCancelError("Ocurrió un error al cancelar el evento.");
+      setShowCancelModal(false);
+    } finally {
+      setLoading(false);
+    }
+  }
+
     const paymentAvailable=event.paymentProvider!==PaymentProviderType.None;
     const total = calculateTotal(event.price, event.discount);
     const paymentRequired = total > 0;
@@ -117,7 +154,13 @@
                 <PaymentContact eventId={event.id} contactEmail={contactEmail}/>
               </div>
           )
+          
       }
+      {cancelError && (
+        <div className="text-sm text-red-600" role="alert">
+          {cancelError}
+        </div>
+      )}
 
         <OnboardingPaymentFooter
           loading={loading}
@@ -126,7 +169,46 @@
           onBack={handleBack}
           onPay={handlePay}
           onNext={freeHandleNext}
+          onCancel={adminSource ? handleCancel : undefined}
         />
+
+        {showCancelModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+
+            <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+
+              <h2 className="text-xl font-semibold text-gray-900">
+                ¿Cancelar evento?
+              </h2>
+
+              <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                Si continuás, el evento será eliminado y no podrás recuperarlo.
+              </p>
+
+              <div className="mt-6 flex gap-3">
+
+                <button
+                  type="button"
+                  className="admin-button-secondary admin-button-medium flex-1"
+                  disabled={loading}
+                  onClick={() => setShowCancelModal(false)}
+                >
+                  Volver
+                </button>
+
+                <button
+                  type="button"
+                  className="admin-button-medium flex-1 bg-red-600 text-white hover:bg-red-700"
+                  disabled={loading}
+                  onClick={confirmCancel}
+                >
+                  {loading ? "Eliminando..." : "Sí, eliminar"}
+                </button>
+
+              </div>
+            </div>
+          </div>
+        )}
 
       </OnboardingLayout>
 

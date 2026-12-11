@@ -2074,9 +2074,43 @@ export const APPEARANCE_ANIMATIONS: AnimationInfo[] = [
     transform: "translateX(-50%)",
     speed:"1",
   },
+  {
+    value: 24,
+    label: "Lluvia de estrellas",
+    file: "/animations/starfall.lottie",
+    mobileTopValue: "10%",
+    desktopTopValue: "10%",
+    mobileLeftValue: "50%",
+    desktopLeftValue: "50%",
+    opacity: "0.9",
+    mobileWidth: "120%",
+    mobileHeight: "120%",
+    desktopWidth: "120%",
+    desktopHeight: "120%",
+    filter: "",
+    transform: "translateX(-50%)",
+    speed:"0.40",
+  },
+  {
+    value: 25,
+    label: "Lluvia de estrellas",
+    file: "/animations/starfall2.lottie",
+    mobileTopValue: "0%",
+    desktopTopValue: "0%",
+    mobileLeftValue: "50%",
+    desktopLeftValue: "50%",
+    opacity: "1",
+    mobileWidth: "100%",
+    mobileHeight: "100%",
+    desktopWidth: "100%",
+    desktopHeight: "100%",
+    filter: "",
+    transform: "translateX(-50%)",
+    speed:"0.40",
+  },
 ];
 
-/** FIN-ANIMACIONES */
+/** FIN-ANIMACIONES - next id 24 */
 
 export function getAnimationInfo(animationType: number): AnimationInfo {
   const animation = APPEARANCE_ANIMATIONS.find(

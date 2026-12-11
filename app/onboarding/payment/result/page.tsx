@@ -8,7 +8,7 @@ export default async function PaymentResultPage(){
 
     const session=await getCurrentSession();
 
-    if(!session||session.type!==SessionType.Organizer||!session.eventId){
+    if(!session||session.type!==SessionType.AccountLogin||!session.eventId){
         redirect("/onboarding");
     }
 

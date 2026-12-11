@@ -44,6 +44,12 @@ async function verifyCaptcha(token: string): Promise<boolean> {
 
     const result = await response.json();
 
+    console.log("Resultado verificación reCAPTCHA:", {
+    success: result.success,
+    hostname: result.hostname,
+    errorCodes: result["error-codes"],
+    });
+
     return result.success === true;
 
   } catch (error) {

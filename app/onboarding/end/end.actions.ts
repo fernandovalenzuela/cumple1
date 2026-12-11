@@ -13,7 +13,7 @@ export async function updateContactEmail(
 ):Promise<UpdateContactEmailResult>{
     const session=await getCurrentSession();
     if(!session||
-       session.type!==SessionType.Organizer||
+       session.type!==SessionType.AccountLogin||
        session.accountId===undefined){
         return{
             success:false,

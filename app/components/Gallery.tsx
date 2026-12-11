@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { createPortal } from "react-dom";
+import { isLocalNetwork } from "@/lib/utils";
 
 type GalleryItem = {
   id: number;
@@ -204,9 +205,11 @@ export default function Gallery({
             >
               <Image
                 src={img.thumbnail || img.picture}
+                unoptimized={isLocalNetwork()}
                 alt=""
                 fill
                 sizes="80vw"
+                
                 className="object-cover"
               />
             </div>
@@ -223,6 +226,7 @@ export default function Gallery({
             >
               <Image
                 src={img.thumbnail || img.picture}
+                unoptimized={isLocalNetwork()}
                 alt=""
                 fill
                 sizes="(max-width:768px) 80vw, (max-width:1024px) 50vw, 33vw"
@@ -284,6 +288,7 @@ export default function Gallery({
                 src={selected.picture}
                 alt=""
                 fill
+                unoptimized={isLocalNetwork()}
                 sizes="100vw"
                 className="object-contain"
                 style={{

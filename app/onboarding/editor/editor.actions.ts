@@ -7,6 +7,7 @@ import type { SaveEventData } from "@/lib/types";
 import { processImage,getEventImagePath,getEventThumbnailPath,deleteImage } from "@/lib/images/imagePipeline";
 import { getBackgroundMotiveNameByUrl } from "@/lib/appearance";
 import { getRsvpDeadlineFromEventBirthday } from "@/lib/utils";
+import { EventRepository } from "@/event/EventRepository";
 
 
 function getGalleryPaths(
@@ -31,13 +32,35 @@ function getGalleryPaths(
     };
 }
 
-export async function saveEvent(
+export async function saveEvent(data: SaveEventData) {
+
+    const session = await getCurrentSession();
+
+    if (
+        !session ||
+        session.type !== SessionType.AccountLogin ||
+        !session.eventId ||
+        !session.accountId
+    ) {
+        redirect("/onboarding");
+    }
+
+    const repository = new EventRepository();
+
+    await repository.saveEditorEvent(
+        session.eventId,
+        session.accountId,
+        data
+    );
+}
+
+/*export async function old_saveEvent(
   data:SaveEventData
 ){
 //console.log("SERVER editor.actions #1");
   const session=await getCurrentSession();
 //console.log("SERVER editor.actions #2, accountid: ", session?.accountId);
-  if(!session|| session.type!==SessionType.Organizer|| !session.eventId){
+  if(!session|| session.type!==SessionType.Account|| !session.eventId){
     redirect("/onboarding");
   }
   //console.log("SERVER editor.actions #3, eventId: ", session?.eventId);
@@ -60,12 +83,7 @@ export async function saveEvent(
 
   const eventId=session.eventId;
 
-/*console.log("params:" + event.name +"," + event.title_1 + "," + event.subtitle_1
-    + "," + subtitle_2 + "," + event.eventBirthday + "," + event.locationName + "," + event.locationAddress + "," + event.theme + "," + event.animationType
-    + "," + fontType + "," + event.allowMessages + "," + event.showMessagesList 
-    + "," + backgroundMotive + "," + event.personMaxGuestOpenEvent + "," + event.askFoodType + "," + event.galleryTitle + "," + customerComment  + 
-    + ",$$ " + event.maxGuests + "," + "rsvpDeadlineOrig:" + event.rsvpDeadline  + ",rsvpDeadline2:" + rsvpDeadline + "," + event.accessType +
-    "#FIN");*/
+
 
   try{
 
@@ -230,4 +248,4 @@ export async function saveEvent(
     console.error(error);
     throw error;
   }  
-}
+}*/

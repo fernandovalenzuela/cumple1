@@ -20,6 +20,7 @@ import type { Event } from "@/lib/types";
 import { useEventStore } from "@/store/eventStore";
 import { tutorialSteps } from "@/components/onboarding/tutorial/tutorialSteps";
 import { TypographyContext } from "./TypographyContext";
+import { isLocalNetwork } from "@/lib/utils";
 
 type Guest = {
   id: number;
@@ -252,7 +253,7 @@ export function EventPageView({
             width={320}
             height={320}
             priority
-            unoptimized
+            unoptimized={isLocalNetwork()}
             className="
               w-[260px]
               h-[260px]
@@ -433,6 +434,7 @@ export function EventPageView({
                   alt="Salon"
                   width={1200}
                   height={800}
+                  unoptimized={isLocalNetwork()}
                   className="w-full h-[160px] md:h-[250px] object-cover"
                 />
               </div>
@@ -550,6 +552,7 @@ export function EventPageView({
             liveUpdate={true}
             descriptionText="Galería de fotos"
           />
+          
         <Gallery items={visibleGallery} editing={editable} />
       </section>
       )}

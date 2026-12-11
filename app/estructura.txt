@@ -1,0 +1,262 @@
+Listado de rutas de carpetas para el volumen Windows
+El número de serie del volumen es 26EE-046A
+C:.
+¦   definiciones_autenticacion_autorizacion
+¦   estructura.txt
+¦   favicon.ico
+¦   fonts.ts
+¦   globals.css
+¦   globals.ok
+¦   layout.tsx
+¦   tmp
+¦   
++---account
+¦   ¦   AccountAuthService.ts
+¦   ¦   AccountRepository.ts
+¦   ¦   
+¦   +---dto
+¦           accountDTOs.ts
+¦           
++---api
+¦   +---event
+¦   ¦   +---messages
+¦   ¦   ¦   ¦   route.ts
+¦   ¦   ¦   ¦   
+¦   ¦   ¦   +---my
+¦   ¦   ¦           route.ts
+¦   ¦   ¦           
+¦   ¦   +---open-rsvp
+¦   ¦   ¦       route.ts
+¦   ¦   ¦       
+¦   ¦   +---rsvp
+¦   ¦           route.ts
+¦   ¦           
+¦   +---marketing
+¦   +---onboarding
+¦   ¦   +---customer
+¦   ¦   +---event
+¦   ¦   ¦       route.ts
+¦   ¦   ¦       
+¦   ¦   +---finish
+¦   ¦   +---payment
+¦   ¦       +---mock
+¦   ¦           +---mercadopago
+¦   ¦               +---api
+¦   ¦                   +---checkout
+¦   ¦                       +---preferences
+¦   ¦                               route.ts
+¦   ¦                               
+¦   +---organizer
+¦   ¦   +---event
+¦   ¦           route.ts
+¦   ¦           
+¦   +---partner
+¦   +---webmaster
++---components
+¦   ¦   AnimationBackground.tsx
+¦   ¦   ConfettiBackground.tsx
+¦   ¦   Countdown.tsx
+¦   ¦   EventPageView.tsx
+¦   ¦   Gallery.tsx
+¦   ¦   LottieAnimation.tsx
+¦   ¦   Messages.tsx
+¦   ¦   MessagesList.tsx
+¦   ¦   MessagesSection.tsx
+¦   ¦   OpenRSVP.tsx
+¦   ¦   PrivateRSVP.tsx
+¦   ¦   TypographyContext.tsx
+¦   ¦   
+¦   +---event-editor
+¦   ¦       AdminLayout.tsx
+¦   ¦       AppearanceMarker.tsx
+¦   ¦       EditMarker.tsx
+¦   ¦       LivePreview.tsx
+¦   ¦       MessagesMarker.tsx
+¦   ¦       RSVPMarker.tsx
+¦   ¦       
+¦   +---onboarding
+¦   ¦   ¦   OnboardingEditor.tsx
+¦   ¦   ¦   OnboardingFooter.tsx
+¦   ¦   ¦   OnboardingPayment.tsx
+¦   ¦   ¦   OnboardingPaymentFooter.tsx
+¦   ¦   ¦   OnboardingPaymentResult.tsx
+¦   ¦   ¦   OnboardingPaymentResultFooter.tsx
+¦   ¦   ¦   PaymentSummary.tsx
+¦   ¦   ¦   
+¦   ¦   +---form
+¦   ¦   ¦       FormCard.tsx
+¦   ¦   ¦       
+¦   ¦   +---hero
+¦   ¦   ¦       Hero.tsx
+¦   ¦   ¦       
+¦   ¦   +---layout
+¦   ¦   ¦       FooterActions.tsx
+¦   ¦   ¦       OnboardingLayout.tsx
+¦   ¦   ¦       StepIndicator.tsx
+¦   ¦   ¦       
+¦   ¦   +---tutorial
+¦   ¦           Tutorial.tsx
+¦   ¦           tutorialSteps.ts
+¦   ¦           
+¦   +---ui
+¦           CustomSelect.tsx
+¦           
++---e
+¦   +---[slug]
+¦           page.tsx
+¦           
++---i
+¦   +---[code]
+¦           page.tsx
+¦           
++---lib
+¦   ¦   appearance.new
+¦   ¦   appearance.ts
+¦   ¦   constants.ts
+¦   ¦   countries.ts
+¦   ¦   db.ts
+¦   ¦   defaults.ts
+¦   ¦   device.ts
+¦   ¦   email.future
+¦   ¦   helper.tsx
+¦   ¦   rsvp.ts
+¦   ¦   types.ts
+¦   ¦   utils.ts
+¦   ¦   
+¦   +---auth
+¦   ¦       logout.actions.ts
+¦   ¦       session.ts
+¦   ¦       
+¦   +---commercial
+¦   ¦       resolveCommercialContext.ts
+¦   ¦       
+¦   +---images
+¦   ¦       imagePipeline.ts
+¦   ¦       imageStorage.ts
+¦   ¦       imageStorageProvider.ts
+¦   ¦       imageUrl.ts
+¦   ¦       localImageStorage.ts
+¦   ¦       sharp-preload.ts
+¦   ¦       sharp.ts
+¦   ¦       supabaseImageStorage.ts
+¦   ¦       
+¦   +---onboarding
+¦   ¦       types.ts
+¦   ¦       
+¦   +---payment
+¦   ¦       MercadoPagoProvider.ts
+¦   ¦       PaymentProvider.ts
+¦   ¦       PaymentProviderFactory.ts
+¦   ¦       types.ts
+¦   ¦       
+¦   +---supabase
+¦   ¦       server.ts
+¦   ¦       
+¦   +---validation
+¦           customer.ts
+¦           
++---login
+¦       login.actions.ts
+¦       LoginForm.tsx
+¦       page.tsx
+¦       
++---marketing
++---onboarding
+¦   ¦   page.tsx
+¦   ¦   
+¦   +---customer
+¦   ¦       customer.actions.ts
+¦   ¦       CustomerForm.tsx
+¦   ¦       CustomerPage.tsx
+¦   ¦       
+¦   +---editor
+¦   ¦       editor.actions.ts
+¦   ¦       page.tsx
+¦   ¦       
+¦   +---end
+¦   ¦       end.actions.ts
+¦   ¦       OnboardingEnd.tsx
+¦   ¦       page.tsx
+¦   ¦       
+¦   +---event
+¦   ¦       event.actions.ts
+¦   ¦       EventPage.tsx
+¦   ¦       page.tsx
+¦   ¦       
+¦   +---payment
+¦       ¦   page.tsx
+¦       ¦   payment.actions.ts
+¦       ¦   
+¦       +---mock
+¦       ¦   ¦   page.tsx
+¦       ¦   ¦   
+¦       ¦   +---mercadopago
+¦       ¦       ¦   MockPaymentStore.ts
+¦       ¦       ¦   
+¦       ¦       +---api
+¦       ¦       ¦   +---checkout
+¦       ¦       ¦   ¦   +---preferences
+¦       ¦       ¦   ¦           route.ts
+¦       ¦       ¦   ¦           
+¦       ¦       ¦   +---pay
+¦       ¦       ¦   ¦       route.ts
+¦       ¦       ¦   ¦       
+¦       ¦       ¦   +---v1
+¦       ¦       ¦       +---payments
+¦       ¦       ¦           +---[id]
+¦       ¦       ¦                   route.ts
+¦       ¦       ¦                   
+¦       ¦       +---pay
+¦       ¦               MockMercadoPagoPage.tsx
+¦       ¦               page.tsx
+¦       ¦               
+¦       +---result
+¦       ¦       page.tsx
+¦       ¦       PaymentApproved.tsx
+¦       ¦       PaymentContact.tsx
+¦       ¦       PaymentPending.tsx
+¦       ¦       PaymentRejected.tsx
+¦       ¦       PaymentResult.tsx
+¦       ¦       PaymentResultContainer.tsx
+¦       ¦       PaymentResumeCard.tsx
+¦       ¦       
+¦       +---webhook
+¦               route.ts
+¦               
++---organizer
++---partner
++---payment
+¦   ¦   PaymentQueryService.ts
+¦   ¦   PaymentRepository.ts
+¦   ¦   PaymentService.ts
+¦   ¦   
+¦   +---dto
+¦           paymentDTOs.ts
+¦           
++---store
+¦       eventStore.ts
+¦       
++---test
+¦       LogoutTest.tsx
+¦       page.tsx
+¦       
++---tests
+¦   ¦   help.txt
+¦   ¦   README
+¦   ¦   setup.ts
+¦   ¦   
+¦   +---factories
+¦   ¦       paymentFactory.ts
+¦   ¦       paymentNotificationFactory.ts
+¦   ¦       
+¦   +---helpers
+¦   ¦       PaymentServiceFixture.ts
+¦   ¦       
+¦   +---mocks
+¦   +---payment
+¦           canTransition.test.ts
+¦           createFreePayment.test.ts
+¦           createPayment.test.ts
+¦           processWebhook.test.ts
+¦           
++---webmaster

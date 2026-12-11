@@ -372,6 +372,10 @@
       sm:py-10;
 }
 
+.admin-page--no-top-padding {
+  @apply pt-1;
+}
+
 .admin-page-onboarding-preview{
     @apply
       mx-auto

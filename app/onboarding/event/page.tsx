@@ -8,7 +8,7 @@ export default async function Page(){
 
   const session=await getCurrentSession();
 //console.log("## event 1 ", session);
-  if(!session || session.type!==SessionType.Organizer || !session.accountId)
+  if(!session || session.type!==SessionType.AccountLogin || !session.accountId)
     redirect("/onboarding");
 
   const events=await sql<{id:number,occasionType:number}[]>`

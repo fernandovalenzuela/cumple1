@@ -26,7 +26,7 @@ export default async function LoginPage() {
 
     // Si existe una sesión administrativa.
     if (
-        session?.type === SessionType.Account &&
+        session?.type === SessionType.AccountLogin &&
         session.accountId !== undefined &&
         session.accountType !== undefined
     ) {
@@ -35,7 +35,7 @@ export default async function LoginPage() {
 
     // Si existe una sesión de editor de evento.
     if (
-        session?.type === SessionType.EventEditor && session.eventId !== undefined
+        session?.type === SessionType.EventLogin && session.eventId !== undefined
     ) {redirect("/partnerclient/editor");}
 
     // Configuración del CAPTCHA.

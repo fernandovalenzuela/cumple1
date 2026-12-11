@@ -7,10 +7,10 @@ import StepIndicator from "./layout/StepIndicator";
 import Tutorial from "./tutorial/Tutorial";
 import { EventPageView } from "@/components/EventPageView";
 import { useEventStore } from "@/store/eventStore";
-import type { Event } from "@/lib/types";
+import type { Event, SaveEventData } from "@/lib/types";
 import { saveEvent } from "@/onboarding/editor/editor.actions";
 import { tutorialSteps } from "./tutorial/tutorialSteps";
-
+import { useRouter } from "next/navigation";
 
 type Guest={
   id:number;
@@ -34,6 +34,10 @@ interface OnboardingEditorProps{
   loading:boolean;
   nextDisabled:boolean;
   onNext:()=>Promise<void>;
+
+  mode?:"onboarding"|"admin";
+  requireConditionsConfirmation?:boolean;
+  saveAction?:(data:SaveEventData)=>Promise<void>;
 }
 
 export default function OnboardingEditor({
@@ -46,11 +50,18 @@ export default function OnboardingEditor({
   loading,
   nextDisabled,
   onNext,
+  mode="onboarding",
+  requireConditionsConfirmation=true,
+  saveAction,
+  
 }:OnboardingEditorProps){
 
+  const router = useRouter();
+  const isAdminMode = mode === "admin";
+  const persistEvent = saveAction ?? saveEvent;
   const [preview,setPreview]=useState(false);
   const [classFormat,setClassFormat]=useState("admin-page");
-  const [tutorialVisible,setTutorialVisible]=useState(!preview);
+  const [tutorialVisible,setTutorialVisible]=useState(!preview && mode==="onboarding");
   const [tutorialStep,setTutorialStep]=useState<number|null>(null);
 
   const setEvent=useEventStore(state=>state.setEvent);
@@ -73,6 +84,7 @@ export default function OnboardingEditor({
   const tutorialScrollYRef=useRef(0);
   const previousMarkerEditorOpenRef=useRef(false);
   const restoreTutorialScrollRef=useRef(false);
+  const [saveError,setSaveError]=useState<string|null>(null);
   
   useEffect(()=>{
     if(!tutorialVisible || tutorialStep===null){
@@ -121,7 +133,7 @@ export default function OnboardingEditor({
 
   async function handleNext(){
 
-    if(!contentConfirmed){
+    if(requireConditionsConfirmation && !contentConfirmed){
 
       setShowConfirmationError(true);
 
@@ -153,7 +165,7 @@ return;*/
 
       setSaving(true);
 
-      console.log("NEXT 1 - antes de saveEvent");
+      /*console.log("NEXT 1 - antes de saveEvent");
       console.log(
         "GALERIA EN CURRENT EVENT:",
         currentEvent.gallery?.map((item) => ({
@@ -167,31 +179,49 @@ return;*/
       console.log(
         "PENDING GALLERY FILES:",
         Object.keys(pendingGalleryFiles),
-      );
+      );*/
 
-      await saveEvent({
+      //throw new Error("ERROR DE PRUEBA: excepción simulada");
+
+      await persistEvent({
         event: currentEvent,
         pendingFiles,
         pendingGalleryFiles,
       });
 
-      console.log("NEXT 2 - saveEvent terminó");
+      //console.log("NEXT 2 - saveEvent terminó");
 
-      markSaved();
+     
 
-      console.log("NEXT 3 - markSaved terminó");
+    } catch (error) {
 
-      clearPendingFiles();
-
-      clearPendingGalleryFiles();
-
-      await onNext();
-
-    }finally{
+      console.error("[OnboardingEditor] Error al guardar:",error);
 
       setSaving(false);
 
+      setSaveError(
+        "No pudimos guardar los cambios. Verificá tu conexión a internet e intentá nuevamente. Tus cambios pendientes se conservaron."
+      );
+
+    return;
+
     }
+
+     markSaved();
+
+    //console.log("NEXT 3 - markSaved terminó");
+
+    clearPendingFiles();
+
+    clearPendingGalleryFiles();
+    // La navegación queda fuera del try/catch.
+    // Así, la excepción NEXT_REDIRECT de Next.js
+    // no provoca que saving vuelva a false.
+    await onNext();
+
+    // Si onNext termina normalmente, sin redireccionar,
+    // volvemos a habilitar el botón.
+    setSaving(false);
 
   }
 
@@ -214,7 +244,7 @@ return;*/
 
     <OnboardingLayout classFormat={classFormat}>
 
-      {!sectionTourActive&&tutorialStep===null&&!preview&&(
+      {!isAdminMode&&!sectionTourActive&&tutorialStep===null&&!preview&&(
         <>
           <StepIndicator
             currentStep={currentStep}
@@ -252,7 +282,7 @@ return;*/
         tutorialVisible={tutorialVisible}
       />
 
-      {!preview&&!tutorialVisible&&(
+      {requireConditionsConfirmation&&!preview&&!tutorialVisible&&(
         <section
           ref={confirmationRef}
           className={
@@ -286,14 +316,38 @@ return;*/
         </section>
       )}
 
+      {saveError&&!tutorialVisible&&(
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="mt-6 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800"
+        >
+          <div className="flex items-start gap-3">
+            <span className="text-lg font-bold">!</span>
+
+            <div>
+              <p className="font-semibold">
+                No se pudo completar la operación
+              </p>
+
+              <p className="mt-1">
+                {saveError}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {!tutorialVisible&&(
       <OnboardingFooter
         preview={preview}
-        loading={loading||saving}
+        loading={loading || saving}
         nextLabel={nextLabel}
         nextDisabled={nextDisabled}
         onPreview={togglePreview}
         onNext={handleNext}
+        adminMode={isAdminMode}
+        onCancel={() => router.push("/organizer/admin")}
       />)}
 
     </OnboardingLayout>

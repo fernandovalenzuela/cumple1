@@ -1,7 +1,7 @@
 "use server";
 
 import { sql } from "@/lib/db";
-import { State } from "@/lib/constants";
+import { AccountType, State } from "@/lib/constants";
 import bcrypt from 'bcryptjs';
 import { createSession,SessionType,getCurrentSession } from "@/lib/auth/session";
 import { validateCustomerForm,} from "@/lib/validation/customer";
@@ -110,8 +110,9 @@ console.log("##1 customer");
     //console.log(typeof result.eventId, result.eventId);
 
     await createSession({
-      type:SessionType.Organizer,
+      type: SessionType.AccountLogin,
       accountId:result.accountId,
+      accountType: AccountType.Organizer, 
       eventId:result.eventId,
     });
 console.log("##4 customer sesion ");

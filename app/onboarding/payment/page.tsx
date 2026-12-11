@@ -1,21 +1,44 @@
 import { redirect } from "next/navigation";
 import { sql } from "@/lib/db";
-import { getCurrentSession,SessionType } from "@/lib/auth/session";
-import { Status } from "@/lib/constants";
+import { getCurrentSession, SessionType } from "@/lib/auth/session";
+import { AccountType, Status } from "@/lib/constants";
 import OnboardingPayment from "@/components/onboarding/OnboardingPayment";
 import { PaymentSummaryEvent } from "@/lib/payment/types";
 import { contactEmail } from "@/lib/constants";
-import { getUrlFromPaymentStatus } from "@/lib/utils";
- 
-export default async function Page(){
 
-  const session=await getCurrentSession();
+interface PageProps {
+  searchParams: Promise<{ source?: string }>;
+}
 
-  if(!session||session.type!==SessionType.Organizer||!session.eventId){
+export default async function Page({ searchParams }: PageProps) {
+
+  const { source } = await searchParams;
+  const isAdminSource = source === "admin";
+
+  const session = await getCurrentSession();
+
+  if (
+    !session ||
+    session.type !== SessionType.AccountLogin ||
+    !session.eventId
+  ) {
     redirect("/onboarding");
   }
 
-  const rows=await sql<PaymentSummaryEvent[]>`
+  const eventId = session.eventId;
+
+  // Si viene desde la administración, debe ser un organizador.
+  if (
+    isAdminSource &&
+    (
+      session.accountType !== AccountType.Organizer ||
+      !session.accountId
+    )
+  ) {
+    redirect("/organizer/admin");
+  }
+
+  const rows = await sql<PaymentSummaryEvent[]>`
     select
       e.id,
       e.name,
@@ -31,45 +54,51 @@ export default async function Page(){
       p."locale"
     from "birthdayEvents" e
     join "birthdayPlans" p
-      on p.id=e."planId"
-    where e.id=${session.eventId}
-       limit 1
+      on p.id = e."planId"
+    where e.id = ${session.eventId}
+      and (
+        ${!isAdminSource}
+        or e."accountId" = ${session.accountId ?? -1}
+      )
+    limit 1
   `;
-  //    and p.active=true: se quito esta condicion porque  podria desactivarse un plan pero algunos clientes seguir vivos con ese mismo plan
 
-  const row=rows[0];
+  const row = rows[0];
 
-  if(!row){
-    redirect("/onboarding");
-  }
-//console.log("@@@status ", row.status);
-// FERV!!! ESTO ESTA MAL! En funcion del estado del evento y del pago tiene que ser la ulr, no solamente de uno u otro
-
-console.log("paymentstratus " +  row.status + ". eventId "+ row.id);
-//const url = getUrlFromPaymentStatus(row.status);
-//redirect(url);
-  if(row.status!==Status.Editing&&row.status!==Status.WaitingPayment){
-    //console.log("##1 redirecting to url from payment status");
-    redirect("/onboarding/editor");
+  if (!row) {
+    redirect(isAdminSource ? "/organizer/admin" : "/onboarding");
   }
 
-  async function handleBack(){
+  if (
+    row.status !== Status.Editing &&
+    row.status !== Status.WaitingPayment
+  ) {
+    redirect(isAdminSource ? "/organizer/admin" : "/onboarding/editor");
+  }
+
+  async function handleBack() {
     "use server";
+
+    if (isAdminSource) {
+      
+      redirect(`/organizer/admin/events/${eventId}/edit`);
+    }
+
     redirect("/onboarding/editor");
   }
 
-  const event={
-  ...row,
-  contactEmail,
-};
+  const event = {
+    ...row,
+    contactEmail,
+  };
 
-  return(
+  return (
     <OnboardingPayment
       event={event}
       currentStep={4}
       totalSteps={5}
       onBack={handleBack}
+      adminSource={isAdminSource}
     />
   );
-
 }

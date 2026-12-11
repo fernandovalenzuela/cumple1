@@ -6,20 +6,21 @@ import StepIndicator from "@/components/onboarding/layout/StepIndicator";
 import FooterActions from "@/components/onboarding/layout/FooterActions";
 import { updateContactEmail } from "./end.actions";
 
-interface OnboardingEndProps{
-  currentStep:number;
-  totalSteps:number;
-  contactEmail:string;
-  loading:boolean;
-  onNext:()=>void;
+interface OnboardingEndProps {
+  currentStep: number;
+  totalSteps: number;
+  contactEmail: string;
+  loading: boolean;
+  onNext: () => void;
+  allowEmailEdit?: boolean;
 }
-
 export default function OnboardingEnd({
   currentStep,
   totalSteps,
   contactEmail,
   loading,
   onNext,
+  allowEmailEdit = true,
 }:OnboardingEndProps){
 
   const [editingEmail,setEditingEmail]=useState(false);
@@ -28,7 +29,7 @@ export default function OnboardingEnd({
   const [message,setMessage]=useState<string|null>(null);
   const [error,setError]=useState<string|null>(null);
   const [pending,startTransition]=useTransition();
-
+console.log("##2 allowEmailEdit", allowEmailEdit);
   function handleSave(){
 
     setMessage(null);
@@ -108,7 +109,7 @@ export default function OnboardingEnd({
               Email de contacto
             </div>
 
-            {editingEmail?
+            {allowEmailEdit && editingEmail ? 
 
               <>
 
@@ -164,24 +165,26 @@ export default function OnboardingEnd({
                   </div>
                 )}
 
-                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                {allowEmailEdit && (
+                  <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
 
-                  <span className="text-sm text-gray-600">
-                    ¿El email es incorrecto?
-                  </span>
+                    <span className="text-sm text-gray-600">
+                      ¿El email es incorrecto?
+                    </span>
 
-                  <button
-                    type="button"
-                    className="admin-button-secondary admin-button-small"
-                    onClick={()=>{
-                      setEditingEmail(true);
-                      setMessage(null);
-                    }}
-                  >
-                    Cambiar email
-                  </button>
+                    <button
+                      type="button"
+                      className="admin-button-secondary admin-button-small"
+                      onClick={()=>{
+                        setEditingEmail(true);
+                        setMessage(null);
+                      }}
+                    >
+                      Cambiar email
+                    </button>
 
-                </div>
+                  </div>
+                )}
 
               </>
 
@@ -196,7 +199,7 @@ export default function OnboardingEnd({
       <FooterActions
         nextLabel="Administrar mis eventos"
         loading={loading||pending}
-        disabled={editingEmail}
+        disabled={allowEmailEdit && editingEmail}
         loadingLabel="Abriendo..."
         information={
           <>Desde el <strong>Administrador de eventos</strong> podrás consultar el estado de tu evento.</>

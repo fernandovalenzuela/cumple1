@@ -15,8 +15,18 @@ url: buscar "Your quick Tunnel has been created! Visit it at (it may take some t
 
 url/onboarding
 
+RECAPTCHA_ENABLED=true
 
 
+COMPILAR VERCEL:
+
+pnpm build
+
+git add .
+git commit -m "Descripción de los cambios"
+git push origin testing
+
+npx vercel deploy
 
 ------------------
 

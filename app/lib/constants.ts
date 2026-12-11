@@ -25,7 +25,8 @@ export enum Status {
   Published = 6, // publicado
   Finished = 7, // expiró y ya no esta publico
   Suspended = 8, // por ejemplo por denuncia
-  Cancelled = 9 // por diferentes motivos
+  Cancelled = 9, // por diferentes motivos
+  EditingPaid =10, // organizer esta editando el evento ya pagado
 }
 export enum AccessType {
   Private = 1,
@@ -153,3 +154,32 @@ export enum PaymentSource{
     Manual=2,
     ScheduledTask=3
 }
+
+
+export const statusLabels: Record<Status, string> = {
+  [Status.Draft]: "Borrador",
+  [Status.Editing]: "En edición",
+  [Status.WaitingPayment]: "Esperando pago",
+  [Status.Paid]: "Pagado",
+  [Status.PendingReview]: "Pendiente de revisión",
+  [Status.Scheduled]: "Programado",
+  [Status.Published]: "Publicado",
+  [Status.Finished]: "Finalizado",
+  [Status.Suspended]: "Suspendido",
+  [Status.Cancelled]: "Cancelado",
+  [Status.EditingPaid]: "En edición (pagado)",
+};
+
+export const statusColors: Record<Status, string> = {
+  [Status.Draft]: "bg-gray-100 text-gray-700",
+  [Status.Editing]: "bg-blue-100 text-blue-700",
+  [Status.WaitingPayment]: "bg-amber-100 text-amber-700",
+  [Status.Paid]: "bg-emerald-100 text-emerald-700",
+  [Status.PendingReview]: "bg-violet-100 text-violet-700",
+  [Status.Scheduled]: "bg-indigo-100 text-indigo-700",
+  [Status.Published]: "bg-green-100 text-green-700",
+  [Status.Finished]: "bg-gray-100 text-gray-600",
+  [Status.Suspended]: "bg-red-100 text-red-700",
+  [Status.Cancelled]: "bg-red-100 text-red-700",
+  [Status.EditingPaid]: "bg-blue-100 text-blue-700",
+};

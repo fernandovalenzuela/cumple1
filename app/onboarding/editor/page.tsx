@@ -16,7 +16,7 @@ export default async function Page(){
 
   if(
     !session||
-    session.type!==SessionType.Organizer||
+    session.type!==SessionType.AccountLogin||
     !session.eventId
   ){
     redirect("/onboarding");
@@ -94,9 +94,7 @@ export default async function Page(){
       "planMaxGuests"
     FROM "birthdayPlans" p
     WHERE 
-        p.active = true
-        and p.country = ${country}
-    ORDER BY p.id DESC
+        id=${row.planId}
   `;
 
   const planRow=planData[0];

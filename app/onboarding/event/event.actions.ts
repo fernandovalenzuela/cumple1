@@ -51,7 +51,7 @@ export async function updateEvent(data:UpdateEventData):Promise<UpdateEventResul
 
   const session=await getCurrentSession();
 
-  if(!session || session.type!==SessionType.Organizer || !session.accountId){
+  if(!session || session.type!==SessionType.AccountLogin || !session.accountId){
     return{
       state:State.nok,
       message:"Sesión inválida.",

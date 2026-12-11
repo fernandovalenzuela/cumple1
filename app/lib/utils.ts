@@ -26,6 +26,13 @@ export const formatDateToLocal = (
   return formatter.format(date);
 };
 
+export function isLocalNetwork(): boolean {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "";
+  // En desarrollo dentro de la red local usamos HTTP.
+  // En producción/Vercel el cookie debe ser Secure.
+  return appUrl.startsWith("http://192.168.");
+}
+
   export function formatDateTimeLocal(value: string) {
     if (!value) return "";
 

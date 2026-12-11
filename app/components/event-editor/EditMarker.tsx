@@ -6,6 +6,7 @@ import { formatDateTimeLocal } from "./../../lib/utils";
 import Image from "next/image";
 import { getCountries } from "@/lib/countries";
 import { createPortal } from "react-dom";
+import { isLocalNetwork } from "@/lib/utils";
 
 type Props = {
   markerId?: string;
@@ -525,7 +526,7 @@ export default function EditMarker({
           </button>
           <input ref={fileInputRef} type="file" accept=".jpg,.jpeg,.png,image/*" className="hidden" onChange={e=>{setOpeningFileDialog(false);const file=e.target.files?.[0];if(!file)return;const preview=URL.createObjectURL(file);setPreviewImage(preview);setPendingFile(field,file);if(liveUpdate)updateEvent({[field]:preview});}} onBlur={()=>setOpeningFileDialog(false)}/>
           <div className="mt-3 flex h-[220px] items-center justify-center overflow-hidden rounded-lg bg-gray-50">
-            <Image src={previewImage} alt="Preview" width={400} height={250} className="max-h-full max-w-full object-contain"/>
+            <Image src={previewImage} unoptimized={isLocalNetwork()} alt="Preview" width={400} height={250} className="max-h-full max-w-full object-contain"/>
           </div>
           <div className="mt-4 flex justify-end gap-2">
             <button type="button" onClick={()=>{setOpeningFileDialog(false);setPreviewImage(originalImage);updateEvent({[field]:originalImage});setActiveEditMarker(null);}} className="admin-button-secondary admin-button-xsmall !px-3 !py-1.5 !text-xs">Cancelar</button>
@@ -588,6 +589,7 @@ export default function EditMarker({
                 >
                   <Image
                     src={item.picture}
+                    unoptimized={isLocalNetwork()}
                     alt=""
                     width={500}
                     height={350}
